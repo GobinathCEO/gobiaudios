@@ -58,7 +58,7 @@ const Contact = () => {
                         {
                             featureList?.map((item: any, index: number) => {
                                 return (
-                                        <div key={index} className="flex flex-row gap-2 items-center my-3">
+                                        <div key={index} className="flex flex-row gap-3 items-center my-4">
                                         <div className="h-10 w-10 flex items-center justify-center bg-[#3d2947] rounded-lg">
                                             <img src={item?.icon} alt={item?.title} className="h-6 w-auto" />
                                         </div>

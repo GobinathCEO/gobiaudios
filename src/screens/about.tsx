@@ -48,7 +48,7 @@ const About = () => {
                         {
                             featureList?.map((item: any, index: number) => {
                                 return (
-                                    <div key={index} className="flex flex-row gap-2 items-center my-5">
+                                    <div key={index} className="flex flex-row gap-3 items-center my-6">
                                         <img src={item?.icon} alt={item?.title} className="h-10 w-auto " />
                                         <div>
                                             <p className="text-white font-bold">{item?.title}</p>
