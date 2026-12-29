@@ -1,17 +1,19 @@
 import { useEffect, useState } from "react"
 import { useLocation, useNavigate } from "react-router-dom"
 import Button from "../button"
+import { useLanguage } from "../../i18n"
 
 const HeaderComp = () => {
     const navigate = useNavigate()
     const { pathname } = useLocation()
+    const { t } = useLanguage()
     const [activeSection, setActiveSection] = useState("home")
 
     const options = [
-        { name: 'Home', section: 'home' },
-        { name: 'Showcase', section: 'showcase' },
-        { name: 'About', section: 'about' },
-        { name: 'Contact', section: 'contact' },
+        { name: t("nav.home"), section: 'home' },
+        { name: t("nav.showcase"), section: 'showcase' },
+        { name: t("nav.about"), section: 'about' },
+        { name: t("nav.contact"), section: 'contact' },
     ]
     const handleClick = (section: string) => {
         const scrollToSection = () => {

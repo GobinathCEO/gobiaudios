@@ -16,24 +16,26 @@ import Email from "../assets/email.png"
 import Call from "../assets/call.png"
 import Location from "../assets/location.png"
 import WaveMark from "../assets/wave-mark.png"
+import { useLanguage } from "../i18n"
 
 const Home = () => {
     const [selectedBuild, setSelectedBuild] = useState("All")
+    const { t } = useLanguage()
     const features = [
-        { icon: CustomBuild, title: "Custom Build", description: "Made for your requirements" },
-        { icon: ServiceUpgrade, title: "Service & Upgrade", description: "Modify · Repair · Improve" },
-        { icon: QualityShield, title: "Quality Components", description: "Reliable and tested" },
+        { icon: CustomBuild, title: t("feature.customBuild"), description: t("feature.customBuild.copy") },
+        { icon: ServiceUpgrade, title: t("feature.service"), description: t("feature.service.copy") },
+        { icon: QualityShield, title: t("feature.quality"), description: t("feature.quality.copy") },
     ]
     const aboutFeatures = [
-        { icon: AudioWave, title: "Custom Builds", description: "2.1, 5.1, Stereo and Subwoofer amplifiers." },
-        { icon: GearIcon, title: "Technical Expertise", description: "Assembly, testing and tuning." },
-        { icon: Diamond, title: "Quality & Reliability", description: "Branded components and proper QC." },
+        { icon: AudioWave, title: t("about.custom"), description: t("about.custom.copy") },
+        { icon: GearIcon, title: t("about.expertise"), description: t("about.expertise.copy") },
+        { icon: Diamond, title: t("about.quality"), description: t("about.quality.copy") },
     ]
     const contactDetails = [
-        { icon: Whatsapp, title: "+91 6380528251", description: "Chat on WhatsApp." },
-        { icon: Call, title: "+91 8489941616", description: "Call for enquiries." },
-        { icon: Email, title: "gobipriya0123@gmail.com", description: "Email us." },
-        { icon: Location, title: "Rasipuram, Namakkal", description: "Tamil Nadu - 637408, India" },
+        { icon: Whatsapp, title: "+91 6380528251", description: t("contact.whatsapp") },
+        { icon: Call, title: "+91 8489941616", description: t("contact.call") },
+        { icon: Email, title: "gobipriya0123@gmail.com", description: t("contact.email") },
+        { icon: Location, title: "Rasipuram, Namakkal", description: t("contact.location") },
     ]
 
     const scrollTo = (id: string) => {
@@ -54,13 +56,13 @@ const Home = () => {
                 <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-[#111217]/95 via-[#111217]/75 to-[#111217]/30" />
                 <div className="h-20 shrink-0" />
                 <div className="mx-auto w-full max-w-7xl px-5 py-10 sm:px-8 md:px-10">
-                    <p className="mb-3 text-xs font-semibold uppercase tracking-[0.24em] text-[#d47ad9] sm:text-sm">Built for better listening</p>
-                    <h1 className="text-4xl font-bold leading-[1.06] tracking-tight sm:text-5xl lg:text-6xl">Custom Audio<br />Amplifier Assembly</h1>
-                    <p className="mt-4 text-lg font-medium text-white/70 sm:text-xl">Build · Upgrade · Repair</p>
-                    <p className="mt-3 max-w-md text-sm leading-6 text-white/75 sm:text-base">Custom-built amplifiers for home, studio, and entertainment setups.</p>
+                    <p className="mb-3 text-xs font-semibold uppercase tracking-[0.24em] text-[#d47ad9] sm:text-sm">{t("hero.eyebrow")}</p>
+                    <h1 className="text-4xl font-bold leading-[1.06] tracking-tight sm:text-5xl lg:text-6xl">{t("hero.title.first")}<br />{t("hero.title.second")}</h1>
+                    <p className="mt-4 text-lg font-medium text-white/70 sm:text-xl">{t("hero.tagline")}</p>
+                    <p className="mt-3 max-w-md text-sm leading-6 text-white/75 sm:text-base">{t("hero.copy")}</p>
                     <div className="mt-7 flex flex-wrap gap-3">
-                        <Button customStyle onClick={() => scrollTo("showcase")} className="rounded-lg border border-[#bc62e8]/60 bg-[#a83ed4] px-5 py-3 font-semibold text-white shadow-[0_8px_24px_rgba(168,62,212,0.28)] transition hover:bg-[#b44ae0]">Explore builds ↓</Button>
-                        <Button customStyle onClick={() => scrollTo("contact")} className="rounded-lg border border-white/40 bg-white/[0.04] px-5 py-3 font-semibold text-white backdrop-blur-sm transition hover:border-[#d47ad9]/70 hover:bg-white/10">Contact us</Button>
+                        <Button customStyle onClick={() => scrollTo("showcase")} className="rounded-lg border border-[#bc62e8]/60 bg-[#a83ed4] px-5 py-3 font-semibold text-white shadow-[0_8px_24px_rgba(168,62,212,0.28)] transition hover:bg-[#b44ae0]">{t("hero.explore")}</Button>
+                        <Button customStyle onClick={() => scrollTo("contact")} className="rounded-lg border border-white/40 bg-white/[0.04] px-5 py-3 font-semibold text-white backdrop-blur-sm transition hover:border-[#d47ad9]/70 hover:bg-white/10">{t("hero.contact")}</Button>
                     </div>
                     <div className="mt-12 grid gap-4 border-t border-white/10 pt-5 sm:grid-cols-3">
                         {features.map((feature) => <div key={feature.title} className="flex items-center gap-3">
@@ -81,8 +83,8 @@ const Home = () => {
             <section id="about" className="relative z-10 min-h-dvh border-t border-white/10 px-4 py-16 sm:px-8 md:px-10">
                 <div className="mx-auto grid w-full max-w-6xl gap-8 rounded-2xl border border-[#d47ad9]/25 bg-white/[0.045] p-5 shadow-[0_8px_32px_rgba(0,0,0,0.25)] backdrop-blur-sm sm:p-8 md:grid-cols-2 md:items-center">
                     <div>
-                        <p className="text-2xl font-bold">About Gobi Audios</p><div className="my-4 h-1 w-10 bg-[#d47ad9]" />
-                        <p className="text-sm leading-6 text-white/75">Gobi Audios is a custom audio amplifier assembly service focused on building reliable and great sounding audio systems for home and personal setups.</p>
+                        <p className="text-2xl font-bold">{t("about.title")}</p><div className="my-4 h-1 w-10 bg-[#d47ad9]" />
+                        <p className="text-sm leading-6 text-white/75">{t("about.copy")}</p>
                         <div className="mt-5 space-y-5">{aboutFeatures.map((item) => <div key={item.title} className="flex items-center gap-3"><img src={item.icon} alt="" className="h-10 w-10 object-contain" /><div><p className="font-bold">{item.title}</p><p className="text-sm text-white/70">{item.description}</p></div></div>)}</div>
                     </div>
                     <img src={ToroidalTransformer} alt="Toroidal transformer used in an amplifier build" loading="lazy" className="h-64 w-full rounded-xl border border-[#d47ad9]/30 object-cover md:h-80" />
@@ -91,13 +93,13 @@ const Home = () => {
 
             <section id="contact" className="relative z-10 min-h-dvh border-t border-white/10 px-4 py-16 sm:px-8 md:px-10">
                 <div className="mx-auto grid w-full max-w-6xl gap-8 rounded-2xl border border-[#d47ad9]/25 bg-white/[0.045] p-5 shadow-[0_8px_32px_rgba(0,0,0,0.25)] backdrop-blur-sm sm:p-8 md:grid-cols-2">
-                    <div><p className="text-2xl font-bold">Contact us</p><div className="my-4 h-1 w-10 bg-[#d47ad9]" /><p className="text-sm leading-6 text-white/75">Have a build request, repair or upgrade? Get in touch with Gobi Audios.</p>
+                    <div><p className="text-2xl font-bold">{t("contact.title")}</p><div className="my-4 h-1 w-10 bg-[#d47ad9]" /><p className="text-sm leading-6 text-white/75">{t("contact.copy")}</p>
                         <div className="mt-5 space-y-4">{contactDetails.map((item) => <div key={item.title} className="flex items-center gap-3"><div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#3d2947]"><img src={item.icon} alt="" className="h-6 w-6 object-contain" /></div><div><p className="font-bold">{item.title}</p><p className="text-sm text-white/70">{item.description}</p></div></div>)}</div>
                     </div>
                     <div className="self-center rounded-2xl border border-[#d47ad9]/30 bg-[#111116]/45 p-4"><ContactPage /></div>
                 </div>
             </section>
-            <footer className="border-t border-white/10 px-5 py-6 text-center text-xs text-white/45">Gobi Audios · Custom amplifier assembly</footer>
+            <footer className="border-t border-white/10 px-5 py-6 text-center text-xs text-white/45">Gobi Audios · {t("footer")}</footer>
         </main>
     )
 }

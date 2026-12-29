@@ -6,6 +6,7 @@ import Build21Front from "../../assets/IMG-20261207-WA0027.jpg"
 import Build51Inside from "../../assets/IMG-20261207-WA0013.jpg"
 import Build51Setup from "../../assets/IMG-20261207-WA0023.png"
 import GobiAmplifier from "../../assets/Gobi Audios Purple Halo Amplifier.png"
+import { useLanguage } from "../../i18n"
 type ShowCaseGridProps = { selectedBuild: string }
 type AmplifierItem = {
     image: string
@@ -18,6 +19,7 @@ type AmplifierItem = {
 }
 
 const ShowCaseGrid = ({ selectedBuild }: ShowCaseGridProps) => {
+    const { t } = useLanguage()
     const [build21Photo, setBuild21Photo] = useState(0)
     const [build51Photo, setBuild51Photo] = useState(0)
 
@@ -75,39 +77,39 @@ const ShowCaseGrid = ({ selectedBuild }: ShowCaseGridProps) => {
         {
             image: Build21Front,
             images: [Build21Front, Build21InsideA, Build21InsideB],
-            title: 'Gobi Audios 2.1 Build',
-            description: 'Custom assembled audio system',
+            title: t("build.21.title"),
+            description: t("build.21.copy"),
             category: '2.1',
         },
         {
             image: Build51Setup,
             images: [Build51Setup, Build51Inside],
-            title: 'Gobi Audios 5.1 Amplifier',
-            description: 'Custom 5.1 channel system',
+            title: t("build.51.title"),
+            description: t("build.51.copy"),
             category: '5.1',
         },
         {
             image: GobiAmplifier,
-            title: 'Gobi Audios Bluetooth Speaker',
-            description: 'Custom Bluetooth speaker build',
+            title: t("build.bluetooth.title"),
+            description: t("build.bluetooth.copy"),
             category: 'Bluetooth Speaker',
         },
         {
             image: GobiAmplifier,
-            title: 'Gobi Audios 5.2 Build',
-            description: 'Custom 5.2 channel system',
+            title: t("build.52.title"),
+            description: t("build.52.copy"),
             category: '5.2',
         },
         {
             image: GobiAmplifier,
-            title: 'Gobi Audios 7.1 Build',
-            description: 'Custom 7.1 channel system',
+            title: t("build.71.title"),
+            description: t("build.71.copy"),
             category: '7.1',
         },
         {
             image: GobiAmplifier,
-            title: 'Gobi Audios 7.2 Build',
-            description: 'Custom 7.2 channel system',
+            title: t("build.72.title"),
+            description: t("build.72.copy"),
             category: '7.2',
         },
         

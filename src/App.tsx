@@ -7,10 +7,21 @@ import About from './screens/about'
 import ShowCase from './screens/showcase'
 import HeaderComp from './component/home/headercomp'
 import wavemark from './assets/wave-mark.png'
+import { LanguageProvider, useLanguage, type Language } from './i18n'
 function App() {
-  const { pathname } = useLocation()
   return (
     <StoreProvider store={store}>
+      <LanguageProvider>
+        <AppLayout />
+      </LanguageProvider>
+    </StoreProvider>
+  )
+}
+
+function AppLayout() {
+  const { pathname } = useLocation()
+  const { language, setLanguage, t } = useLanguage()
+  return (
       <div className="relative h-dvh w-full overflow-hidden">
         <div className="pointer-events-none fixed left-5 top-4 z-50 sm:left-8 md:left-10">
           <div className="pointer-events-auto flex items-center gap-2.5 rounded-xl border border-white/10 bg-black/45 px-2 py-1.5 backdrop-blur-lg">
@@ -20,9 +31,18 @@ function App() {
                 Gobi <span className="text-[#d47ad9]">Audios</span>
               </span>
               <span className="whitespace-nowrap text-[9px] font-medium tracking-wide text-white/80 sm:text-xs">
-                Custom Amplifier Assembly
+                {t("brand.tagline")}
               </span>
             </div>
+          </div>
+        </div>
+        <div className="pointer-events-none fixed right-4 top-4 z-50 sm:right-8 md:right-10">
+          <div aria-label={t("nav.language")} className="pointer-events-auto flex items-center gap-1 whitespace-nowrap rounded-xl border border-white/10 bg-black/50 px-2 py-2.5 text-[10px] font-semibold shadow-lg backdrop-blur-lg sm:gap-2 sm:px-3 sm:py-3 sm:text-sm">
+            <button type="button" aria-pressed={language === "en"} onClick={() => setLanguage("en" as Language)} className={`transition-colors hover:text-[#d47ad9] ${language === "en" ? "text-white" : "text-white/60"}`}>English</button>
+            <span aria-hidden="true" className="text-[#d47ad9]/70">·</span>
+            <button type="button" aria-pressed={language === "ta"} onClick={() => setLanguage("ta" as Language)} className={`transition-colors hover:text-[#d47ad9] ${language === "ta" ? "text-white" : "text-white/60"}`}>தமிழ்</button>
+            <span aria-hidden="true" className="text-[#d47ad9]/70">·</span>
+            <button type="button" aria-pressed={language === "hi"} onClick={() => setLanguage("hi" as Language)} className={`transition-colors hover:text-[#d47ad9] ${language === "hi" ? "text-white" : "text-white/60"}`}>हिंदी</button>
           </div>
         </div>
         <div className="pointer-events-none fixed inset-x-0 bottom-4 z-50 flex justify-center px-3 sm:bottom-6">
@@ -40,7 +60,6 @@ function App() {
           </Routes>
         </div>
       </div>
-    </StoreProvider>
   )
 }
 
