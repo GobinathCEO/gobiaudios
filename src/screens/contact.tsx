@@ -33,7 +33,7 @@ const Contact = () => {
     ]
     return (
         <main className="relative isolate flex h-dvh w-full flex-col overflow-hidden px-6 pb-0 md:px-10">
-            <div className="h-12 shrink-0 md:h-14" />
+            <div className="h-16 shrink-0 md:h-20" />
             <img
                 src={ToroidalTransformer}
                 alt=""
@@ -41,7 +41,7 @@ const Contact = () => {
                 className="absolute inset-0 -z-20 h-full w-full scale-110 object-cover blur-xl"
             />
             <div className="absolute inset-0 -z-10 bg-[#111116]/80" />
-            <div className="mt-0 mb-0 flex min-h-0 w-full max-w-6xl flex-1 flex-col self-center overflow-y-auto rounded-t-2xl rounded-b-none border border-[#d47ad9]/35 bg-white/[0.05] p-4 shadow-[0_8px_32px_rgba(0,0,0,0.3)] backdrop-blur-[2px] ring-1 ring-inset ring-white/10 md:p-6">
+            <div className="page-content-enter mt-0 mb-0 flex min-h-0 w-full max-w-6xl flex-1 flex-col self-center overflow-y-auto rounded-t-2xl rounded-b-none border border-[#d47ad9]/35 bg-white/[0.05] p-4 shadow-[0_8px_32px_rgba(0,0,0,0.3)] backdrop-blur-[2px] ring-1 ring-inset ring-white/10 md:p-6">
             <div className="my-auto flex flex-col gap-6 md:flex-row">
             <div className="flex-1">
                 <p className="text-white text-2xl font-bold">Contact Us</p>

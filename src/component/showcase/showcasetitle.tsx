@@ -1,8 +1,9 @@
-import { useState } from "react"
 import Button from "../button"
 import HorizontalGap from "../horizontalgap"
 
-const ShowCaseTitle = () => {
+type ShowCaseTitleProps = { selectedMenu: string; onSelect: (menu: string) => void }
+
+const ShowCaseTitle = ({ selectedMenu, onSelect }: ShowCaseTitleProps) => {
     const wedonemenu = [
         {
             title: 'All'
@@ -14,18 +15,23 @@ const ShowCaseTitle = () => {
             title: '5.1',
         },
         {
-            title: 'Stereo',
+            title: '5.2',
         },
         {
-            title: 'Subwoofer',
+            title: '7.1',
+        },
+        {
+            title: '7.2',
+        },
+        {
+            title: 'Bluetooth Speaker',
         },
     ]
-    const [selectedMenu, setSelectedMenu] = useState('All')
     return (
         <div className="flex flex-col mx-2">
             <p className="text-white text-2xl font-bold text-center">Our Builds</p>
             <HorizontalGap variable="my-1" />
-            <p className="text-[#c4c7ca] text-sm text-center">A collection of custom audio amplifiers we have assembled.</p>
+            <p className="text-[#c4c7ca] text-sm text-center">Explore our custom 2.1 and 5.1 amplifier builds.</p>
             <HorizontalGap variable="my-1" />
             <div className="flex flex-row justify-center">
                 {
@@ -35,7 +41,7 @@ const ShowCaseTitle = () => {
                                 <Button 
                                     customStyle={true} 
                                     className={`py-1.5 px-3 rounded-full mt-1 hover:opacity-75 ${selectedMenu === item?.title ? 'bg-[#9d4fd9] border border-[#9d4fd9]' : 'bg-[#292a2e] border border-[#3f3f44]'} text-white font-bold hover:border-purple-500/50 transition-all duration-300 cursor-pointer`}
-                                    onClick={() => setSelectedMenu(item?.title)}
+                                    onClick={() => onSelect(item?.title)}
                                 >
                                     <p className="text-white font-bold text-md">{item?.title}</p>
                                 </Button>

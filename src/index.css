@@ -61,6 +61,137 @@ body {
   margin: 0;
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+@property --theme-border-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.theme-nav-bar {
+  position: relative;
+  isolation: isolate;
+  background: rgb(9 9 11 / 78%);
+  box-shadow: 0 12px 36px rgb(0 0 0 / 32%);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+
+.theme-nav-bar::before {
+  position: absolute;
+  z-index: -1;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--theme-border-angle),
+    rgb(212 122 217 / 8%) 0deg,
+    rgb(212 122 217 / 8%) 245deg,
+    #d47ad9 292deg,
+    #a83ed4 326deg,
+    rgb(212 122 217 / 8%) 360deg
+  );
+  content: "";
+  animation: theme-border-orbit 4s linear infinite;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.wave-mark-trace {
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0%,
+    transparent 10%,
+    rgb(255 255 255 / 18%) 15%,
+    rgb(255 255 255 / 95%) 21%,
+    rgb(212 122 217 / 90%) 27%,
+    transparent 34%,
+    transparent 50%
+  );
+  background-size: 200% 100%;
+  background-position: 100% 0;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+  filter: drop-shadow(0 0 14px rgb(212 122 217 / 55%));
+  animation: wave-trace-run 4s linear infinite;
+}
+
+@keyframes wave-trace-run {
+  to {
+    background-position: 0 0;
+  }
+}
+
+@keyframes theme-border-orbit {
+  to {
+    --theme-border-angle: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .theme-nav-bar::before {
+    animation: none;
+  }
+
+  .wave-mark-trace {
+    animation: none;
+  }
+}
+
+.page-content-enter {
+  animation: page-slide-in 1000ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.carousel-photo-enter {
+  animation: carousel-photo-slide 450ms ease-out both;
+}
+
+@keyframes page-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes carousel-photo-slide {
+  from {
+    opacity: 0.55;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-content-enter {
+    animation-duration: 1ms;
+  }
+
+  .carousel-photo-enter {
+    animation-duration: 1ms;
+  }
+}
+
 /* Globally hide scrollbars (all browsers) */
 /* Place at end to override earlier scrollbar styling */
 html,
