@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { Provider as StoreProvider } from 'react-redux'
 import { store } from './redux/store'
 import { Route, Routes ,Navigate, useLocation } from 'react-router-dom'
@@ -21,11 +22,36 @@ function App() {
 function AppLayout() {
   const { pathname } = useLocation()
   const { language, setLanguage, t } = useLanguage()
+
+  useEffect(() => {
+    const sparkTimers = new WeakMap<HTMLElement, number>()
+    const triggerButtonSpark = (event: MouseEvent) => {
+      if (!(event.target instanceof Element)) return
+      const button = event.target.closest<HTMLElement>('button, [role="button"]')
+      if (!button || button.matches(':disabled, [aria-disabled="true"]')) return
+
+      const previousTimer = sparkTimers.get(button)
+      if (previousTimer !== undefined) window.clearTimeout(previousTimer)
+      button.classList.remove('button-sparking')
+      void button.offsetWidth
+      button.classList.add('button-sparking')
+      sparkTimers.set(button, window.setTimeout(() => {
+        button.classList.remove('button-sparking')
+        sparkTimers.delete(button)
+      }, 480))
+    }
+
+    document.addEventListener('click', triggerButtonSpark)
+    return () => document.removeEventListener('click', triggerButtonSpark)
+  }, [])
+
   return (
       <div className="relative h-dvh w-full overflow-hidden">
         <div className="pointer-events-none fixed left-5 top-4 z-50 sm:left-8 md:left-10">
           <div className="pointer-events-auto flex items-center gap-2.5 rounded-xl border border-white/10 bg-black/45 px-2 py-1.5 backdrop-blur-lg">
-            <img className="h-10 w-10 shrink-0 object-contain sm:h-12 sm:w-12" src={wavemark} alt="Gobi Audios logo" />
+            <span className="brand-mark-pulse relative grid h-10 w-10 shrink-0 place-items-center sm:h-12 sm:w-12">
+              <img className="relative z-10 h-full w-full object-contain" src={wavemark} alt="Gobi Audios logo" />
+            </span>
             <div className="flex flex-col gap-1 leading-none">
               <span className="whitespace-nowrap text-base font-extrabold tracking-tight text-white sm:text-xl">
                 Gobi <span className="text-[#d47ad9]">Audios</span>
@@ -50,7 +76,7 @@ function AppLayout() {
             <HeaderComp />
           </div>
         </div>
-        <div key={pathname} className="h-full overflow-y-auto overscroll-contain pb-24">
+        <div key={pathname} className="app-scroll-container h-full overflow-y-auto overscroll-contain pb-24">
           <Routes>
             <Route path="/" element={<Navigate to="/home" replace />} />
             <Route path='/home' element={<Home />} />

@@ -19,7 +19,14 @@ const HeaderComp = () => {
         const scrollToSection = () => {
             const target = document.getElementById(section)
             if (!target) return
-            target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+            const scrollContainer = document.querySelector<HTMLElement>(".app-scroll-container")
+            if (!scrollContainer) {
+                target.scrollIntoView({ behavior: "smooth", block: "start" })
+                return
+            }
+
+            const targetTop = target.getBoundingClientRect().top - scrollContainer.getBoundingClientRect().top + scrollContainer.scrollTop
+            scrollContainer.scrollTo({ top: targetTop, behavior: "smooth" })
         }
         if (pathname !== '/home') {
             navigate('/home')
@@ -31,15 +38,29 @@ const HeaderComp = () => {
 
     useEffect(() => {
         if (pathname !== "/home") return
-        const sections = options.map((item) => document.getElementById(item.section)).filter((section): section is HTMLElement => section !== null)
-        const observer = new IntersectionObserver((entries) => {
-            const visibleSection = entries
-                .filter((entry) => entry.isIntersecting)
-                .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
-            if (visibleSection) setActiveSection(visibleSection.target.id)
-        }, { rootMargin: "-20% 0px -55% 0px", threshold: [0, 0.15, 0.35, 0.6] })
-        sections.forEach((section) => observer.observe(section))
-        return () => observer.disconnect()
+        const scrollContainer = document.querySelector<HTMLElement>(".app-scroll-container")
+        if (!scrollContainer) return
+
+        const sectionIds = ["home", "showcase", "about", "contact"]
+        const updateActiveSection = () => {
+            const marker = scrollContainer.getBoundingClientRect().top + scrollContainer.clientHeight * 0.35
+            const sections = sectionIds
+                .map((id) => document.getElementById(id))
+                .filter((section): section is HTMLElement => section !== null)
+            const currentSection = sections
+                .filter((section) => section.getBoundingClientRect().top <= marker)
+                .at(-1) ?? sections[0]
+
+            if (currentSection) setActiveSection(currentSection.id)
+        }
+
+        updateActiveSection()
+        scrollContainer.addEventListener("scroll", updateActiveSection, { passive: true })
+        window.addEventListener("resize", updateActiveSection)
+        return () => {
+            scrollContainer.removeEventListener("scroll", updateActiveSection)
+            window.removeEventListener("resize", updateActiveSection)
+        }
     }, [pathname])
 
     return (
